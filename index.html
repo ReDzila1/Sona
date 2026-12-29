@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Sona" />
   <title>Sona</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2';document.head.appendChild(s);"></script>
   <style>
     :root {
       --bg: #0b0d12;
@@ -92,34 +92,12 @@
       box-shadow: var(--shadow);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding: 6px 10px 18px;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-    }
-    .sona-logo {
-      width: 28px;
-      height: 28px;
-      flex-shrink: 0;
-      filter: drop-shadow(0 0 10px rgba(110, 146, 255, 0.45));
-    }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 6px 10px 18px; font-size: 20px; font-weight: 700; letter-spacing: -0.025em; }
+    .sona-logo { width: 28px; height: 28px; flex-shrink: 0; filter: drop-shadow(0 0 10px rgba(110, 146, 255, 0.45)); }
 
     .auth-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background:
-        radial-gradient(circle at 20% 15%, var(--bg-grad-1), transparent 45%),
-        radial-gradient(circle at 80% 85%, var(--bg-grad-2), transparent 48%),
-        var(--bg);
+      position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; padding: 20px;
+      background: radial-gradient(circle at 20% 15%, var(--bg-grad-1), transparent 45%), radial-gradient(circle at 80% 85%, var(--bg-grad-2), transparent 48%), var(--bg);
     }
     .auth-overlay.hidden { display: none; }
     .auth-card { width: 100%; max-width: 380px; padding: 26px; display: flex; flex-direction: column; gap: 14px; }
@@ -127,53 +105,16 @@
     .auth-msg.err { color: var(--expense); }
     .auth-msg.ok { color: var(--income); }
 
-    .sidebar {
-      width: 226px;
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      padding: 18px 12px;
-      gap: 6px;
-    }
-
+    .sidebar { width: 226px; flex-shrink: 0; display: flex; flex-direction: column; padding: 18px 12px; gap: 6px; }
     .nav-btn {
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid transparent;
-      border-radius: var(--radius-sm);
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-      text-align: left;
+      position: relative; overflow: hidden; display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px;
+      border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text-muted);
+      font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); text-align: left;
     }
     .nav-btn svg, .btn svg { width: 17px; height: 17px; flex-shrink: 0; stroke-width: 1.75; }
-    .nav-btn:hover {
-      background: var(--glass-btn-bg);
-      border-color: var(--glass-btn-border);
-      color: var(--text);
-    }
-    .nav-btn.active {
-      background: linear-gradient(135deg, rgba(110, 136, 212, 0.24), rgba(87, 194, 159, 0.12));
-      border-color: rgba(138, 164, 236, 0.28);
-      color: var(--text);
-    }
-
-    .sidebar-footer {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .nav-btn:hover { background: var(--glass-btn-bg); border-color: var(--glass-btn-border); color: var(--text); }
+    .nav-btn.active { background: linear-gradient(135deg, rgba(110, 136, 212, 0.24), rgba(87, 194, 159, 0.12)); border-color: rgba(138, 164, 236, 0.28); color: var(--text); }
+    .sidebar-footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; }
     .sync-badge { padding: 4px 12px; font-size: 11.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .main { flex: 1; min-width: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 22px 26px; position: relative; }
@@ -187,45 +128,31 @@
     .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     input, select, textarea, button.btn {
-      font-family: inherit;
-      font-size: 14px;
-      color: var(--text);
-      background: var(--glass-btn-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-btn-border);
-      border-radius: 12px;
-      padding: 9px 13px;
-      outline: none;
+      font-family: inherit; font-size: 14px; color: var(--text); background: var(--glass-btn-bg);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--glass-btn-border);
+      border-radius: 12px; padding: 9px 13px; outline: none;
     }
     input[type="color"] { padding: 2px; width: 42px; height: 36px; }
     button.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer; font-weight: 550; }
-    button.btn-primary {
-      background: linear-gradient(135deg, rgba(102, 132, 224, 0.92), rgba(74, 158, 146, 0.85));
-      color: #f6f9ff;
-      border-color: rgba(255,255,255,0.24);
-    }
+    button.btn-primary { background: linear-gradient(135deg, rgba(102, 132, 224, 0.92), rgba(74, 158, 146, 0.85)); color: #f6f9ff; border-color: rgba(255,255,255,0.24); }
     button.btn-ghost { background: transparent; border-color: transparent; color: var(--text-muted); }
 
     .native-hidden-select { display: none; }
     .g-select { position: relative; display: inline-block; }
     .g-select-trigger {
-      display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 9px 12px; border-radius: 12px; background: var(--glass-btn-bg);
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 8px 11px; border-radius: 12px; background: var(--glass-btn-bg);
       border: 1px solid var(--glass-btn-border); color: var(--text); font-size: 13px; font-weight: 550; cursor: pointer; white-space: nowrap;
     }
     .g-select-chevron { width: 14px; height: 14px; opacity: 0.75; }
     .g-select-menu {
-      position: fixed; z-index: 95; min-width: 160px; max-height: 280px; overflow-y: auto;
+      position: fixed; z-index: 95; min-width: 150px; max-height: 280px; overflow-y: auto;
       padding: 6px; border-radius: 14px; background: var(--surface-solid);
       border: 1px solid var(--glass-btn-border); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.46);
       display: none; flex-direction: column; gap: 2px;
     }
     .g-select-menu.open { display: flex; }
-    .g-select-option {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 9px 11px; border-radius: 9px; font-size: 13.5px; color: var(--text-muted); cursor: pointer;
-    }
+    .g-select-option { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px; border-radius: 9px; font-size: 13.5px; color: var(--text-muted); cursor: pointer; }
     .g-select-option.selected { background: var(--accent-soft); color: var(--text); font-weight: 600; }
 
     .seg-toggle { display: inline-flex; padding: 4px; border-radius: 13px; background: var(--surface-strong); border: 1px solid var(--border); gap: 4px; }
@@ -270,9 +197,6 @@
     .excl-chips { display: flex; flex-wrap: wrap; gap: 5px; }
     .excl-chip { font-size: 11px; padding: 3px 8px; border-radius: 999px; background: rgba(223, 125, 116, 0.14); color: var(--expense); cursor: pointer; }
 
-    .weight-bars { display: inline-flex; align-items: center; gap: 2.5px; height: 12px; }
-    .weight-bar { width: 2.5px; height: 100%; border-radius: 99px; background: var(--text); opacity: 0.78; }
-
     .bar-chart { display: flex; align-items: flex-end; gap: 3px; height: 116px; padding-top: 10px; }
     .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 4px; cursor: pointer; }
     .bar { width: 100%; min-height: 2px; border-radius: 5px 5px 0 0; background: linear-gradient(180deg, #8aa6f2, #4b6199); }
@@ -281,21 +205,25 @@
 
     .chart-tooltip { position: fixed; pointer-events: none; z-index: 80; max-width: 240px; padding: 10px 12px; border-radius: 12px; background: var(--surface-solid); border: 1px solid var(--border); box-shadow: var(--shadow); font-size: 12px; display: none; }
 
-    .cal-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; flex: 1; display: flex; flex-direction: column; }
-    .cal-inner { min-width: 640px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
-    .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center; font-size: 12px; color: var(--text-muted); }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px 0; flex: 1; }
-    .cal-day { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 7px; min-height: 92px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; margin: 0 3px; }
+    /* Calendar: always fits width, no horizontal scroll */
+    .cal-wrap { width: 100%; flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .cal-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; font-size: 11.5px; color: var(--text-muted); }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px 0; flex: 1; min-width: 0; }
+    .cal-day {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 5px;
+      min-height: 84px; min-width: 0; display: flex; flex-direction: column; gap: 3px; cursor: pointer; margin: 0 2px;
+      overflow: hidden;
+    }
     .cal-day.empty { opacity: 0.2; cursor: default; }
     .cal-day.heat-1 { background: var(--heat-1); }
     .cal-day.heat-2 { background: var(--heat-2); }
     .cal-day.heat-3 { background: var(--heat-3); }
-    .cal-num { font-size: 12px; font-weight: 600; display: flex; justify-content: space-between; }
-    .cal-pill { font-size: 10.5px; font-weight: 550; padding: 3px 6px; border-radius: 6px; color: #f4f7ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cal-num { font-size: 11.5px; font-weight: 600; display: flex; justify-content: space-between; }
+    .cal-pill { font-size: 9.5px; font-weight: 550; padding: 2px 5px; border-radius: 5px; color: #f4f7ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .cal-pill.heat-neutral { background: rgba(255, 255, 255, 0.12) !important; color: var(--text) !important; }
-    .cal-pill.span-start { margin-right: -6px; border-top-right-radius: 0; border-bottom-right-radius: 0; }
-    .cal-pill.span-mid { margin-left: -6px; margin-right: -6px; border-radius: 0; }
-    .cal-pill.span-end { margin-left: -6px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+    .cal-pill.span-start { margin-right: -4px; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+    .cal-pill.span-mid { margin-left: -4px; margin-right: -4px; border-radius: 0; }
+    .cal-pill.span-end { margin-left: -4px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
     .cal-pill.done { opacity: 0.42; text-decoration: line-through; }
     .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
 
@@ -338,19 +266,23 @@
     .color-cat-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--surface-strong); }
 
     @media (max-width: 780px) {
-      .app { flex-direction: column; padding: calc(8px + var(--safe-top)) 10px 0; gap: 10px; }
+      .app { flex-direction: column; padding: calc(8px + var(--safe-top)) 8px 0; gap: 8px; }
       .sidebar {
         order: 2; width: 100%; flex-direction: row; align-items: center; justify-content: space-around;
         padding: 6px 8px calc(6px + var(--safe-bottom)); border-radius: 18px 18px 0 0; gap: 4px;
       }
       .brand, .sidebar-footer .sync-badge { display: none; }
       .sidebar-footer { margin-top: 0; padding-top: 0; border-top: none; flex-direction: row; }
-      .nav-btn { flex-direction: column; gap: 3px; padding: 7px 8px; font-size: 11px; text-align: center; justify-content: center; }
-      .main { order: 1; padding: 14px 14px 20px; border-radius: 18px; }
+      .nav-btn { flex-direction: column; gap: 3px; padding: 7px 6px; font-size: 11px; text-align: center; justify-content: center; }
+      .main { order: 1; padding: 12px 10px 16px; border-radius: 18px; }
       h1 { font-size: 19px; }
+      .controls { gap: 5px; }
+      .g-select-trigger, button.btn { padding: 7px 9px; font-size: 12px; }
       .grid-3 { grid-template-columns: 1fr; }
       .fin-bottom { grid-template-columns: 1fr; min-height: auto; }
       .feed-scroll { max-height: 290px; }
+      .cal-day { min-height: 68px; padding: 4px; border-radius: 9px; }
+      .cal-pill { font-size: 8.5px; padding: 2px 3px; }
       .map-container { min-height: 62dvh; }
     }
   </style>
@@ -374,7 +306,7 @@
         <svg class="sona-logo" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13.5" fill="url(#sonaGrad)" mask="url(#sonaDiagCut)"/></svg>
         Sona
       </div>
-      <div class="muted">Войдите, чтобы синхронизировать финансы, календарь и карту жизни между устройствами.</div>
+      <div class="muted">Войдите для синхронизации или продолжите локально без VPN.</div>
       <input type="email" id="authEmail" placeholder="Email" autocomplete="email" />
       <input type="password" id="authPassword" placeholder="Пароль (минимум 6 символов)" autocomplete="current-password" />
       <div class="form-row">
@@ -416,60 +348,27 @@
     <main class="main glass">
       <section id="tab-finance" class="tab active">
         <div class="header-row">
-          <div>
-            <h1>Финансы</h1>
-            <div class="muted">Движение средств и аналитика по категориям</div>
-          </div>
-          <div class="controls">
-            <select id="finYear"></select>
-            <select id="finMonth"></select>
-          </div>
+          <div><h1>Финансы</h1><div class="muted">Движение средств и аналитика по категориям</div></div>
+          <div class="controls"><select id="finYear"></select><select id="finMonth"></select></div>
         </div>
-
         <div class="grid-3">
+          <div class="card"><span class="muted">Пришло</span><div class="stat-value" id="statIncome" style="color:var(--income)">0 ₽</div><div class="delta-pill" id="incomeDiff">—</div></div>
+          <div class="card"><span class="muted">Ушло</span><div class="stat-value" id="statExpense" style="color:var(--expense)">0 ₽</div><div class="delta-pill" id="expenseDiff">—</div></div>
           <div class="card">
-            <span class="muted">Пришло</span>
-            <div class="stat-value" id="statIncome" style="color:var(--income)">0 ₽</div>
-            <div class="delta-pill" id="incomeDiff">—</div>
-          </div>
-          <div class="card">
-            <span class="muted">Ушло</span>
-            <div class="stat-value" id="statExpense" style="color:var(--expense)">0 ₽</div>
-            <div class="delta-pill" id="expenseDiff">—</div>
-          </div>
-          <div class="card">
-            <div class="header-row" style="gap:6px;">
-              <span class="muted">Средний расход в день</span>
-              <span class="muted" id="excludedCountLabel" style="font-size:11px;"></span>
-            </div>
-            <div class="stat-value" id="statAvgDay">0 ₽</div>
-            <div class="excl-chips" id="excludedChips"></div>
+            <div class="header-row" style="gap:6px;"><span class="muted">Средний расход в день</span><span class="muted" id="excludedCountLabel" style="font-size:11px;"></span></div>
+            <div class="stat-value" id="statAvgDay">0 ₽</div><div class="excl-chips" id="excludedChips"></div>
           </div>
         </div>
-
         <div class="fin-bottom">
           <div class="card">
-            <div class="header-row">
-              <div>
-                <h2>История по дням</h2>
-                <span class="muted" style="font-size:12px;">Записи за выбранный год</span>
-              </div>
-              <button class="btn btn-primary plus-circle-btn" id="openTxModalBtn" title="Добавить операцию">+</button>
-            </div>
+            <div class="header-row"><div><h2>История по дням</h2><span class="muted" style="font-size:12px;">Записи за выбранный год</span></div><button class="btn btn-primary plus-circle-btn" id="openTxModalBtn">+</button></div>
             <div class="feed-scroll" id="txFeed"></div>
           </div>
-
           <div class="card">
-            <div class="header-row">
-              <h2>Категории за месяц</h2>
-              <span class="muted" style="font-size:12px;">Клик — график</span>
-            </div>
+            <div class="header-row"><h2>Категории за месяц</h2><span class="muted" style="font-size:12px;">Клик — график</span></div>
             <div class="cat-list" id="catBreakdown"></div>
             <div class="chart-wrap" style="margin-top:auto;padding-top:10px;border-top:1px solid var(--border);">
-              <div class="header-row" style="margin-bottom:4px;">
-                <span style="font-size:13px;font-weight:600;" id="chartTitle">Все траты по дням</span>
-                <button class="btn btn-ghost" id="resetCatChartBtn" style="padding:3px 8px;font-size:11.5px;display:none;">Показать все</button>
-              </div>
+              <div class="header-row" style="margin-bottom:4px;"><span style="font-size:13px;font-weight:600;" id="chartTitle">Все траты по дням</span><button class="btn btn-ghost" id="resetCatChartBtn" style="padding:3px 8px;font-size:11.5px;display:none;">Показать все</button></div>
               <div class="bar-chart" id="dailyChart"></div>
             </div>
           </div>
@@ -485,54 +384,35 @@
             <select id="calMonth"></select>
             <button class="btn" id="calNextBtn">→</button>
             <select id="calFilter"></select>
-            <button class="btn" id="heatmapToggle">Загруженность: Выкл</button>
+            <button class="btn" id="heatmapToggle">Нагрузка: Выкл</button>
           </div>
         </div>
-        <div class="cal-scroll">
-          <div class="cal-inner">
-            <div class="cal-weekdays"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div></div>
-            <div class="cal-grid" id="calGrid"></div>
-          </div>
+        <div class="cal-wrap">
+          <div class="cal-weekdays"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div></div>
+          <div class="cal-grid" id="calGrid"></div>
         </div>
       </section>
 
       <section id="tab-map" class="tab">
         <div class="header-row">
           <div><h1>Карта жизни</h1><div class="muted">Корень → сферы → ветвления</div></div>
-          <div class="controls">
-            <button class="btn btn-primary" id="addChildNodeBtn">+ Ветка</button>
-            <button class="btn" id="autoLayoutBtn">Выровнять</button>
-            <button class="btn" id="resetViewBtn">Центр</button>
-          </div>
+          <div class="controls"><button class="btn btn-primary" id="addChildNodeBtn">+ Ветка</button><button class="btn" id="autoLayoutBtn">Выровнять</button><button class="btn" id="resetViewBtn">Центр</button></div>
         </div>
         <div class="map-container">
           <canvas id="lifeCanvas"></canvas>
           <div class="node-drawer hidden" id="nodeDrawer">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <h2>Узел</h2>
-              <button class="btn btn-ghost" id="closeDrawerBtn" style="padding:4px 8px;">✕</button>
-            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><h2>Узел</h2><button class="btn btn-ghost" id="closeDrawerBtn" style="padding:4px 8px;">✕</button></div>
             <input type="text" id="nodeTitle" placeholder="Название" />
             <div class="form-row">
               <select id="nodeType" style="flex:1;"><option value="root">Корень</option><option value="sphere">Сфера</option><option value="goal">Цель</option></select>
-              <select id="nodePalette" style="flex:1;">
-                <option value="cobalt">Кобальт</option><option value="emerald">Изумруд</option><option value="bronze">Бронза</option>
-                <option value="copper">Медь</option><option value="iris">Ирис</option><option value="graphite">Графит</option>
-              </select>
+              <select id="nodePalette" style="flex:1;"><option value="cobalt">Кобальт</option><option value="emerald">Изумруд</option><option value="bronze">Бронза</option><option value="copper">Медь</option><option value="iris">Ирис</option><option value="graphite">Графит</option></select>
             </div>
             <div class="muted" id="nodeSphereHint" style="font-size:12px;"></div>
             <textarea id="nodeNotes" rows="3" placeholder="Заметки..."></textarea>
             <label style="display:flex;align-items:center;gap:8px;font-size:13px;"><input type="checkbox" id="nodeShowProgress" /> Прогресс по подзадачам</label>
             <div id="nodeProgressWrap" class="muted" style="font-size:12px;"></div>
-            <div style="display:flex;flex-direction:column;gap:6px;">
-              <div style="font-size:12.5px;font-weight:600;">Подзадачи</div>
-              <div id="subtaskList" style="display:flex;flex-direction:column;gap:5px;"></div>
-              <div class="form-row"><input type="text" id="newSubtaskInput" placeholder="Новая подзадача" /><button class="btn" id="addSubtaskBtn">+</button></div>
-            </div>
-            <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:8px;">
-              <div style="font-size:12.5px;font-weight:600;">В календарь</div>
-              <div class="form-row"><input type="date" id="scheduleDate" style="flex:1;" /><button class="btn btn-primary" id="scheduleBtn">Добавить</button></div>
-            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;"><div style="font-size:12.5px;font-weight:600;">Подзадачи</div><div id="subtaskList" style="display:flex;flex-direction:column;gap:5px;"></div><div class="form-row"><input type="text" id="newSubtaskInput" placeholder="Новая подзадача" /><button class="btn" id="addSubtaskBtn">+</button></div></div>
+            <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:8px;"><div style="font-size:12.5px;font-weight:600;">В календарь</div><div class="form-row"><input type="date" id="scheduleDate" style="flex:1;" /><button class="btn btn-primary" id="scheduleBtn">Добавить</button></div></div>
             <button class="btn btn-ghost" id="deleteNodeBtn" style="color:var(--expense);margin-top:auto;">Удалить узел</button>
           </div>
         </div>
@@ -546,52 +426,26 @@
   <div class="modal-backdrop" id="txModal">
     <div class="modal" style="width:420px;">
       <div class="header-row"><h2>Новая операция</h2><button class="btn btn-ghost" id="closeTxModalBtn">✕</button></div>
-      <div class="seg-toggle">
-        <button type="button" class="seg-btn active expense" data-txtype="expense">Расход</button>
-        <button type="button" class="seg-btn income" data-txtype="income">Доход</button>
-      </div>
+      <div class="seg-toggle"><button type="button" class="seg-btn active expense" data-txtype="expense">Расход</button><button type="button" class="seg-btn income" data-txtype="income">Доход</button></div>
       <input type="hidden" id="txType" value="expense" />
-      <div class="form-row">
-        <input type="date" id="txDate" style="flex:1;" />
-        <input type="number" id="txAmount" placeholder="Сумма, ₽" min="0" style="flex:1;" />
-      </div>
-      <input type="text" id="txLabel" list="categoryList" placeholder="Категория расхода" />
-      <datalist id="categoryList"></datalist>
+      <div class="form-row"><input type="date" id="txDate" style="flex:1;" /><input type="number" id="txAmount" placeholder="Сумма, ₽" min="0" style="flex:1;" /></div>
+      <input type="text" id="txLabel" list="categoryList" placeholder="Категория расхода" /><datalist id="categoryList"></datalist>
       <button class="btn btn-primary" id="addTxBtn">Добавить операцию</button>
     </div>
   </div>
 
   <div class="modal-backdrop" id="dayModal">
     <div class="modal">
-      <div class="header-row">
-        <h2 id="modalDateTitle">События</h2>
-        <div class="controls">
-          <button class="btn btn-primary plus-circle-btn" id="openCreateEventBtn">+</button>
-          <button class="btn btn-ghost" id="closeModalBtn">✕</button>
-        </div>
-      </div>
+      <div class="header-row"><h2 id="modalDateTitle">События</h2><div class="controls"><button class="btn btn-primary plus-circle-btn" id="openCreateEventBtn">+</button><button class="btn btn-ghost" id="closeModalBtn">✕</button></div></div>
       <div id="dayEventsView"><div class="tx-list" id="modalEvents"></div></div>
       <div id="createEventView" style="display:none;flex-direction:column;gap:10px;">
         <div class="header-row"><span style="font-size:13.5px;font-weight:600;">Новая задача</span><button class="btn btn-ghost" id="backToListBtn">← К списку</button></div>
         <input type="text" id="evTitle" placeholder="Название" />
         <div class="form-row"><span class="muted" style="width:52px;">Начало</span><input type="date" id="evStartDate" /><input type="time" id="evStart" value="08:00" /></div>
         <div class="form-row"><span class="muted" style="width:52px;">Конец</span><input type="date" id="evEndDate" /><input type="time" id="evEnd" value="17:00" /></div>
-        <div class="form-row">
-          <select id="evColor" style="flex:1;"></select>
-          <select id="evWeight"><option value="1">Вес: 1</option><option value="2" selected>Вес: 2</option><option value="3">Вес: 3</option></select>
-        </div>
-        <div class="form-row">
-          <select id="evRepeat" style="flex:1;">
-            <option value="none">Без повтора</option><option value="daily">Каждый день</option><option value="weekly">По дням недели</option><option value="biweekly">Через неделю</option>
-          </select>
-          <input type="date" id="evRepeatUntil" style="display:none;" />
-        </div>
-        <div id="dowPicker" style="display:none;flex-direction:column;gap:6px;">
-          <span class="muted" style="font-size:12px;">Дни недели</span>
-          <div class="dow-row" id="dowButtons">
-            <button type="button" class="dow-btn" data-dow="1">Пн</button><button type="button" class="dow-btn" data-dow="2">Вт</button><button type="button" class="dow-btn" data-dow="3">Ср</button><button type="button" class="dow-btn" data-dow="4">Чт</button><button type="button" class="dow-btn" data-dow="5">Пт</button><button type="button" class="dow-btn" data-dow="6">Сб</button><button type="button" class="dow-btn" data-dow="0">Вс</button>
-          </div>
-        </div>
+        <div class="form-row"><select id="evColor" style="flex:1;"></select><select id="evWeight"><option value="1">Вес: 1</option><option value="2" selected>Вес: 2</option><option value="3">Вес: 3</option></select></div>
+        <div class="form-row"><select id="evRepeat" style="flex:1;"><option value="none">Без повтора</option><option value="daily">Каждый день</option><option value="weekly">По дням недели</option><option value="biweekly">Через неделю</option></select><input type="date" id="evRepeatUntil" style="display:none;" /></div>
+        <div id="dowPicker" style="display:none;flex-direction:column;gap:6px;"><span class="muted" style="font-size:12px;">Дни недели</span><div class="dow-row" id="dowButtons"><button type="button" class="dow-btn" data-dow="1">Пн</button><button type="button" class="dow-btn" data-dow="2">Вт</button><button type="button" class="dow-btn" data-dow="3">Ср</button><button type="button" class="dow-btn" data-dow="4">Чт</button><button type="button" class="dow-btn" data-dow="5">Пт</button><button type="button" class="dow-btn" data-dow="6">Сб</button><button type="button" class="dow-btn" data-dow="0">Вс</button></div></div>
         <button class="btn btn-primary" id="addEventBtn">Сохранить задачу</button>
       </div>
     </div>
@@ -600,34 +454,18 @@
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <div class="header-row"><h2>Настройки</h2><button class="btn btn-ghost" id="closeSettingsBtn">✕</button></div>
-      <div class="settings-tabs">
-        <button class="settings-tab active" data-sp="general">Общее</button>
-        <button class="settings-tab" data-sp="calendarColors">Цвета календаря</button>
-        <button class="settings-tab" data-sp="categories">Категории</button>
-      </div>
+      <div class="settings-tabs"><button class="settings-tab active" data-sp="general">Общее</button><button class="settings-tab" data-sp="calendarColors">Цвета календаря</button><button class="settings-tab" data-sp="categories">Категории</button></div>
       <div id="sp-general" style="display:flex;flex-direction:column;gap:10px;">
         <div class="form-row" style="justify-content:space-between;"><span>Тема оформления</span><button class="btn" id="themeToggleBtn">Переключить тему</button></div>
-        <div class="form-row">
-          <button class="btn" id="exportBtn" style="flex:1;">Экспорт JSON</button>
-          <label class="btn" style="flex:1;">Импорт JSON<input type="file" id="importInput" accept=".json" hidden /></label>
-        </div>
+        <div class="form-row"><button class="btn" id="exportBtn" style="flex:1;">Экспорт JSON</button><label class="btn" style="flex:1;">Импорт JSON<input type="file" id="importInput" accept=".json" hidden /></label></div>
         <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:8px;">
           <div class="header-row"><span style="font-size:13px;font-weight:600;">Облачная синхронизация</span><span class="muted" id="cloudUserEmail">—</span></div>
-          <div class="form-row">
-            <button class="btn" id="syncPullBtn" style="flex:1;">Обновить из облака</button>
-            <button class="btn btn-ghost" id="signOutBtn" style="color:var(--expense);">Выйти</button>
-          </div>
+          <div class="form-row"><button class="btn" id="syncPullBtn" style="flex:1;">Обновить из облака</button><button class="btn btn-ghost" id="signOutBtn" style="color:var(--expense);">Выйти</button></div>
           <button class="btn btn-primary" id="openAuthBtn" style="display:none;">Войти в аккаунт</button>
         </div>
       </div>
-      <div id="sp-calendarColors" style="display:none;flex-direction:column;gap:8px;">
-        <div id="calendarColorRows" style="display:flex;flex-direction:column;gap:8px;"></div>
-        <div class="form-row"><input type="text" id="newCalColorName" placeholder="Новая категория цвета" /><input type="color" id="newCalColorHex" value="#6c83bf" /><button class="btn btn-primary" id="addCalColorBtn">Добавить</button></div>
-      </div>
-      <div id="sp-categories" style="display:none;flex-direction:column;gap:10px;">
-        <div class="form-row"><input type="text" id="newCategoryInput" placeholder="Новая категория" /><button class="btn btn-primary" id="addCategoryBtn">Добавить</button></div>
-        <div class="chip-list" id="categoryChips"></div>
-      </div>
+      <div id="sp-calendarColors" style="display:none;flex-direction:column;gap:8px;"><div id="calendarColorRows" style="display:flex;flex-direction:column;gap:8px;"></div><div class="form-row"><input type="text" id="newCalColorName" placeholder="Новая категория цвета" /><input type="color" id="newCalColorHex" value="#6c83bf" /><button class="btn btn-primary" id="addCalColorBtn">Добавить</button></div></div>
+      <div id="sp-categories" style="display:none;flex-direction:column;gap:10px;"><div class="form-row"><input type="text" id="newCategoryInput" placeholder="Новая категория" /><button class="btn btn-primary" id="addCategoryBtn">Добавить</button></div><div class="chip-list" id="categoryChips"></div></div>
     </div>
   </div>
 
@@ -638,7 +476,7 @@
     const sb = (window.supabase && isSupabaseConfigured) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
     let currentUser = null, syncTimer = null;
-    const MONTHS = ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+    const MONTHS = ["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"];
     const MONTHS_GEN = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
     const WEEKDAYS_FULL = ["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"];
     const STORAGE_KEY = "sona_app_state_v8";
@@ -690,8 +528,8 @@
         closeGlobalMenu(); activeSelectWrapper = wrap; wrap.classList.add("open");
         globalMenu.innerHTML = [...selectEl.options].map(o => `<div class="g-select-option ${o.value === selectEl.value ? "selected" : ""}" data-val="${escapeHtml(o.value)}"><span>${escapeHtml(o.textContent)}</span>${o.value === selectEl.value ? "<span>✓</span>" : ""}</div>`).join("");
         const rect = trigger.getBoundingClientRect();
-        globalMenu.style.minWidth = Math.max(150, rect.width) + "px";
-        globalMenu.style.left = Math.min(window.innerWidth - 172, Math.max(8, rect.left)) + "px";
+        globalMenu.style.minWidth = Math.max(130, rect.width) + "px";
+        globalMenu.style.left = Math.min(window.innerWidth - 160, Math.max(8, rect.left)) + "px";
         globalMenu.style.top = Math.min(window.innerHeight - 290, rect.bottom + 6) + "px";
         globalMenu.classList.add("open");
         globalMenu.querySelectorAll(".g-select-option").forEach(optEl => optEl.addEventListener("click", ev => { ev.stopPropagation(); selectEl.value = optEl.dataset.val; syncLabel(); selectEl.dispatchEvent(new Event("change", { bubbles: true })); closeGlobalMenu(); }));
@@ -706,26 +544,33 @@
     function updateAuthUI() {
       const e = document.getElementById("cloudUserEmail"), o = document.getElementById("signOutBtn"), p = document.getElementById("syncPullBtn"), a = document.getElementById("openAuthBtn");
       if (currentUser) { e.textContent = currentUser.email; o.style.display = p.style.display = "inline-flex"; a.style.display = "none"; }
-      else { e.textContent = isSupabaseConfigured ? "Не выполнен вход" : "Supabase не настроен"; o.style.display = p.style.display = "none"; a.style.display = isSupabaseConfigured ? "inline-flex" : "none"; }
+      else { e.textContent = sb ? "Локально (без входа)" : "Локальный режим"; o.style.display = p.style.display = "none"; a.style.display = sb ? "inline-flex" : "none"; }
     }
     function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); if (!sb || !currentUser) return; setSyncStatus("Сохранение..."); clearTimeout(syncTimer); syncTimer = setTimeout(pushToCloud, 800); }
-    async function pushToCloud() { if (!sb || !currentUser) return; const { error } = await sb.from("sona_state").upsert({ user_id: currentUser.id, payload: state, updated_at: new Date().toISOString() }); setSyncStatus(error ? "Ошибка синхронизации" : "Синхронизировано"); }
+    async function pushToCloud() { if (!sb || !currentUser) return; const { error } = await sb.from("sona_state").upsert({ user_id: currentUser.id, payload: state, updated_at: new Date().toISOString() }); setSyncStatus(error ? "Офлайн / ошибка" : "Синхронизировано"); }
     async function pullFromCloud() {
       if (!sb || !currentUser) return; setSyncStatus("Загрузка...");
       const { data, error } = await sb.from("sona_state").select("payload").eq("user_id", currentUser.id).maybeSingle();
-      if (error) return setSyncStatus("Ошибка загрузки");
+      if (error) return setSyncStatus("Локально (нет сети)");
       if (data?.payload) { state = normalizeState(data.payload); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.documentElement.setAttribute("data-theme", state.theme); syncCalendarColorSelects(); renderFinance(); renderCalendar(); resizeCanvas(); setSyncStatus("Синхронизировано"); }
       else await pushToCloud();
     }
     async function initAuth() {
       updateAuthUI(); if (!sb) return;
-      const { data: { session } } = await sb.auth.getSession();
-      if (session?.user) { currentUser = session.user; updateAuthUI(); await pullFromCloud(); } else document.getElementById("authOverlay").classList.remove("hidden");
-      sb.auth.onAuthStateChange(async (_ev, s) => { currentUser = s?.user || null; updateAuthUI(); if (currentUser) { document.getElementById("authOverlay").classList.add("hidden"); await pullFromCloud(); } });
+      try {
+        const sessionPromise = sb.auth.getSession();
+        const timeoutPromise = new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 3500));
+        const { data: { session } } = await Promise.race([sessionPromise, timeoutPromise]);
+        if (session?.user) { currentUser = session.user; updateAuthUI(); await pullFromCloud(); }
+        else setSyncStatus("Локально (без входа)");
+      } catch {
+        setSyncStatus("Локально (облако недоступно)");
+      }
+      sb.auth.onAuthStateChange(async (_ev, s) => { currentUser = s?.user || null; updateAuthUI(); if (currentUser) { authOverlay.classList.add("hidden"); await pullFromCloud(); } });
     }
     const authMsg = document.getElementById("authMsg");
     const showAuthMsg = (t, k) => { authMsg.textContent = t; authMsg.className = "auth-msg " + (k || ""); };
-    document.getElementById("signInBtn").addEventListener("click", async () => { const email = authEmail.value.trim(), pw = authPassword.value; if (!email || !pw) return showAuthMsg("Введите email и пароль.", "err"); const { error } = await sb.auth.signInWithPassword({ email, password: pw }); showAuthMsg(error ? error.message : "Успешно!", error ? "err" : "ok"); });
+    document.getElementById("signInBtn").addEventListener("click", async () => { const email = authEmail.value.trim(), pw = authPassword.value; if (!email || !pw) return showAuthMsg("Введите email и пароль.", "err"); const { error } = await sb.auth.signInWithPassword({ email, password: pw }); showAuthMsg(error ? "Не удалось войти (проверьте сеть/VPN или данные)" : "Успешно!", error ? "err" : "ok"); });
     document.getElementById("signUpBtn").addEventListener("click", async () => { const email = authEmail.value.trim(), pw = authPassword.value; if (!email || pw.length < 6) return showAuthMsg("Пароль от 6 символов.", "err"); const { error } = await sb.auth.signUp({ email, password: pw }); showAuthMsg(error ? error.message : "Проверьте почту или войдите.", error ? "err" : "ok"); });
     document.getElementById("skipAuthBtn").addEventListener("click", () => { authOverlay.classList.add("hidden"); setSyncStatus("Локальный режим"); });
     document.getElementById("openAuthBtn").addEventListener("click", () => { settingsModal.classList.remove("open"); authOverlay.classList.remove("hidden"); });
@@ -753,7 +598,7 @@
 
     function syncCalendarColorSelects() {
       const filter = calFilter, evColorSel = evColor, prev = filter.value;
-      filter.innerHTML = `<option value="all">Все категории</option>` + state.calendarColors.map(c => `<option value="${escapeHtml(c.color)}">${escapeHtml(c.name)}</option>`).join("");
+      filter.innerHTML = `<option value="all">Все</option>` + state.calendarColors.map(c => `<option value="${escapeHtml(c.color)}">${escapeHtml(c.name)}</option>`).join("");
       if ([...filter.options].some(o => o.value === prev)) filter.value = prev;
       evColorSel.innerHTML = state.calendarColors.map(c => `<option value="${escapeHtml(c.color)}">${escapeHtml(c.name)}</option>`).join("");
       upgradeSelect(filter); upgradeSelect(evColorSel); filter._syncGlassLabel?.(); evColorSel._syncGlassLabel?.();
@@ -888,7 +733,7 @@
       });
       return res;
     }
-    heatmapToggle.addEventListener("click", e => { heatmapMode = !heatmapMode; e.target.textContent = `Загруженность: ${heatmapMode ? "Вкл" : "Выкл"}`; renderCalendar(); });
+    heatmapToggle.addEventListener("click", e => { heatmapMode = !heatmapMode; e.target.textContent = `Нагрузка: ${heatmapMode ? "Вкл" : "Выкл"}`; renderCalendar(); });
     function renderCalendar() {
       const y = +calYear.value, m = +calMonth.value, filter = calFilter.value, first = (new Date(y,m,1).getDay()+6)%7, days = new Date(y,m+1,0).getDate();
       calGrid.innerHTML = "";
@@ -898,7 +743,7 @@
         const evs = expandEventsForDay(ds).filter(e => filter === "all" || e.color === filter);
         const load = evs.reduce((s,e) => s + (e.done ? 0 : +e.weight), 0);
         const cell = document.createElement("div"); cell.className = `cal-day ${heatmapMode && load ? (load<=2?"heat-1":load<=4?"heat-2":"heat-3") : ""}`;
-        cell.innerHTML = `<div class="cal-num"><span>${d}</span>${load ? `<span class="muted" style="font-size:10px;">${load}</span>` : ""}</div>` + evs.map(e => `<div class="cal-pill ${e.spanPos==="start"?"span-start":e.spanPos==="mid"?"span-mid":e.spanPos==="end"?"span-end":""} ${heatmapMode?"heat-neutral":""} ${e.done?"done":""}" ${heatmapMode?"":`style="background:${escapeHtml(e.color)};"`}>${e.spanPos==="mid"?"&nbsp;":`${e.start&&e.end?`${e.start}–${e.end} `:""}${escapeHtml(e.title)}`}</div>`).join("");
+        cell.innerHTML = `<div class="cal-num"><span>${d}</span>${load ? `<span class="muted" style="font-size:9.5px;">${load}</span>` : ""}</div>` + evs.map(e => `<div class="cal-pill ${e.spanPos==="start"?"span-start":e.spanPos==="mid"?"span-mid":e.spanPos==="end"?"span-end":""} ${heatmapMode?"heat-neutral":""} ${e.done?"done":""}" ${heatmapMode?"":`style="background:${escapeHtml(e.color)};"`}>${e.spanPos==="mid"?"&nbsp;":escapeHtml(e.title)}</div>`).join("");
         cell.onclick = () => openDayModal(ds); calGrid.appendChild(cell);
       }
     }
