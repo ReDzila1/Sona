@@ -7,7 +7,6 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Sona" />
   <title>Sona</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2';document.head.appendChild(s);"></script>
   <style>
     :root {
       --bg: #0b0d12;
@@ -74,24 +73,8 @@
         var(--bg);
     }
 
-    .app {
-      display: flex;
-      height: 100dvh;
-      width: 100%;
-      padding: calc(12px + var(--safe-top)) 14px calc(12px + var(--safe-bottom));
-      gap: 14px;
-      overflow: hidden;
-    }
-
-    .glass {
-      background: var(--surface);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
+    .app { display: flex; height: 100dvh; width: 100%; padding: calc(12px + var(--safe-top)) 14px calc(12px + var(--safe-bottom)); gap: 14px; overflow: hidden; }
+    .glass { background: var(--surface); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
     .brand { display: flex; align-items: center; gap: 11px; padding: 6px 10px 18px; font-size: 20px; font-weight: 700; letter-spacing: -0.025em; }
     .sona-logo { width: 28px; height: 28px; flex-shrink: 0; filter: drop-shadow(0 0 10px rgba(110, 146, 255, 0.45)); }
 
@@ -107,12 +90,12 @@
 
     .sidebar { width: 226px; flex-shrink: 0; display: flex; flex-direction: column; padding: 18px 12px; gap: 6px; }
     .nav-btn {
-      position: relative; overflow: hidden; display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px;
+      display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px;
       border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text-muted);
-      font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); text-align: left;
+      font-size: 14px; font-weight: 500; cursor: pointer; transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease; text-align: left;
     }
+    .nav-btn:active { transform: scale(0.96); }
     .nav-btn svg, .btn svg { width: 17px; height: 17px; flex-shrink: 0; stroke-width: 1.75; }
-    .nav-btn:hover { background: var(--glass-btn-bg); border-color: var(--glass-btn-border); color: var(--text); }
     .nav-btn.active { background: linear-gradient(135deg, rgba(110, 136, 212, 0.24), rgba(87, 194, 159, 0.12)); border-color: rgba(138, 164, 236, 0.28); color: var(--text); }
     .sidebar-footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; }
     .sync-badge { padding: 4px 12px; font-size: 11.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -133,48 +116,45 @@
       border-radius: 12px; padding: 9px 13px; outline: none;
     }
     input[type="color"] { padding: 2px; width: 42px; height: 36px; }
-    button.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer; font-weight: 550; }
+
+    button.btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer; font-weight: 550;
+      transition: transform 0.11s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.15s ease, filter 0.15s ease;
+      user-select: none; -webkit-user-select: none;
+    }
+    button.btn:active:not(:disabled) { transform: scale(0.95); filter: brightness(0.9); }
+    button.btn:disabled { opacity: 0.65; cursor: wait; }
+    .btn-spinner {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 2px solid currentColor; border-right-color: transparent;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
     button.btn-primary { background: linear-gradient(135deg, rgba(102, 132, 224, 0.92), rgba(74, 158, 146, 0.85)); color: #f6f9ff; border-color: rgba(255,255,255,0.24); }
     button.btn-ghost { background: transparent; border-color: transparent; color: var(--text-muted); }
 
     .native-hidden-select { display: none; }
     .g-select { position: relative; display: inline-block; }
-    .g-select-trigger {
-      display: inline-flex; align-items: center; justify-content: space-between; gap: 6px;
-      padding: 8px 11px; border-radius: 12px; background: var(--glass-btn-bg);
-      border: 1px solid var(--glass-btn-border); color: var(--text); font-size: 13px; font-weight: 550; cursor: pointer; white-space: nowrap;
-    }
+    .g-select-trigger { display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 11px; border-radius: 12px; background: var(--glass-btn-bg); border: 1px solid var(--glass-btn-border); color: var(--text); font-size: 13px; font-weight: 550; cursor: pointer; white-space: nowrap; transition: transform 0.11s ease; }
+    .g-select-trigger:active { transform: scale(0.96); }
     .g-select-chevron { width: 14px; height: 14px; opacity: 0.75; }
-    .g-select-menu {
-      position: fixed; z-index: 95; min-width: 150px; max-height: 280px; overflow-y: auto;
-      padding: 6px; border-radius: 14px; background: var(--surface-solid);
-      border: 1px solid var(--glass-btn-border); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.46);
-      display: none; flex-direction: column; gap: 2px;
-    }
+    .g-select-menu { position: fixed; z-index: 95; min-width: 150px; max-height: 280px; overflow-y: auto; padding: 6px; border-radius: 14px; background: var(--surface-solid); border: 1px solid var(--glass-btn-border); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.46); display: none; flex-direction: column; gap: 2px; }
     .g-select-menu.open { display: flex; }
     .g-select-option { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px; border-radius: 9px; font-size: 13.5px; color: var(--text-muted); cursor: pointer; }
     .g-select-option.selected { background: var(--accent-soft); color: var(--text); font-weight: 600; }
 
     .seg-toggle { display: inline-flex; padding: 4px; border-radius: 13px; background: var(--surface-strong); border: 1px solid var(--border); gap: 4px; }
-    .seg-btn { flex: 1; padding: 8px 14px; border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--text-muted); font-size: 13px; font-weight: 550; cursor: pointer; }
+    .seg-btn { flex: 1; padding: 8px 14px; border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--text-muted); font-size: 13px; font-weight: 550; cursor: pointer; transition: transform 0.11s ease; }
+    .seg-btn:active { transform: scale(0.96); }
     .seg-btn.active.expense { background: rgba(223, 125, 116, 0.22); color: var(--expense); }
     .seg-btn.active.income { background: rgba(87, 194, 159, 0.22); color: var(--income); }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .fin-bottom { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; flex: 1; min-height: 360px; }
-
-    .card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
-      border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 15px 16px;
-      display: flex; flex-direction: column; gap: 10px; min-height: 0;
-    }
-
+    .card { background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015)); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 15px 16px; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
     .stat-value { font-size: 22px; font-weight: 680; letter-spacing: -0.02em; }
-    .delta-pill {
-      display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px;
-      font-size: 11.5px; font-weight: 500; background: var(--surface-strong); color: var(--text-muted);
-      width: fit-content; border: 1px solid var(--border); flex-wrap: wrap;
-    }
+    .delta-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 500; background: var(--surface-strong); color: var(--text-muted); width: fit-content; border: 1px solid var(--border); flex-wrap: wrap; }
     .delta-pill.positive { color: var(--income); background: rgba(87, 194, 159, 0.12); }
     .delta-pill.negative { color: var(--expense); background: rgba(223, 125, 116, 0.12); }
 
@@ -202,18 +182,12 @@
     .bar { width: 100%; min-height: 2px; border-radius: 5px 5px 0 0; background: linear-gradient(180deg, #8aa6f2, #4b6199); }
     .bar.cat-bar { background: linear-gradient(180deg, #64d2ad, #318268); }
     .bar-label { font-size: 9px; color: var(--text-muted); }
-
     .chart-tooltip { position: fixed; pointer-events: none; z-index: 80; max-width: 240px; padding: 10px 12px; border-radius: 12px; background: var(--surface-solid); border: 1px solid var(--border); box-shadow: var(--shadow); font-size: 12px; display: none; }
 
-    /* Calendar: always fits width, no horizontal scroll */
     .cal-wrap { width: 100%; flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .cal-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; font-size: 11.5px; color: var(--text-muted); }
     .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px 0; flex: 1; min-width: 0; }
-    .cal-day {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 5px;
-      min-height: 84px; min-width: 0; display: flex; flex-direction: column; gap: 3px; cursor: pointer; margin: 0 2px;
-      overflow: hidden;
-    }
+    .cal-day { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 5px; min-height: 84px; min-width: 0; display: flex; flex-direction: column; gap: 3px; cursor: pointer; margin: 0 2px; overflow: hidden; }
     .cal-day.empty { opacity: 0.2; cursor: default; }
     .cal-day.heat-1 { background: var(--heat-1); }
     .cal-day.heat-2 { background: var(--heat-2); }
@@ -231,31 +205,15 @@
     .dow-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-strong); color: var(--text-muted); font-size: 12px; font-weight: 600; cursor: pointer; }
     .dow-btn.active { background: var(--accent); color: #fff; }
 
-    .map-container {
-      position: relative; flex: 1; min-height: 440px; border-radius: var(--radius-sm); border: 1px solid var(--border);
-      background: radial-gradient(ellipse 70% 55% at 50% 18%, rgba(108, 131, 191, 0.14), transparent 70%), linear-gradient(180deg, rgba(16, 20, 28, 0.92), rgba(10, 13, 19, 0.96));
-      overflow: hidden; touch-action: none;
-    }
+    .map-container { position: relative; flex: 1; min-height: 440px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: radial-gradient(ellipse 70% 55% at 50% 18%, rgba(108, 131, 191, 0.14), transparent 70%), linear-gradient(180deg, rgba(16, 20, 28, 0.92), rgba(10, 13, 19, 0.96)); overflow: hidden; touch-action: none; }
     #lifeCanvas { width: 100%; height: 100%; display: block; }
-    .node-drawer {
-      position: absolute; top: 10px; right: 10px; bottom: 10px; width: 292px; max-width: calc(100% - 20px); padding: 16px;
-      display: flex; flex-direction: column; gap: 10px; overflow-y: auto; background: var(--surface-solid);
-      border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow); z-index: 20;
-    }
+    .node-drawer { position: absolute; top: 10px; right: 10px; bottom: 10px; width: 292px; max-width: calc(100% - 20px); padding: 16px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; background: var(--surface-solid); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow); z-index: 20; }
     .node-drawer.hidden { transform: translateX(120%); opacity: 0; pointer-events: none; }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.58); backdrop-filter: blur(12px); display: none; align-items: flex-end; justify-content: center; z-index: 60; }
     .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 520px; max-width: 100%; max-height: 90dvh; overflow-y: auto; padding: 20px;
-      display: flex; flex-direction: column; gap: 14px; background: var(--surface-solid);
-      border: 1px solid var(--border); border-radius: 22px 22px 0 0; box-shadow: var(--shadow);
-      padding-bottom: calc(20px + var(--safe-bottom));
-    }
-    @media (min-width: 781px) {
-      .modal-backdrop { align-items: center; }
-      .modal { border-radius: var(--radius); padding-bottom: 20px; }
-    }
+    .modal { width: 520px; max-width: 100%; max-height: 90dvh; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 22px 22px 0 0; box-shadow: var(--shadow); padding-bottom: calc(20px + var(--safe-bottom)); }
+    @media (min-width: 781px) { .modal-backdrop { align-items: center; } .modal { border-radius: var(--radius); padding-bottom: 20px; } }
 
     .settings-tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 10px; flex-wrap: wrap; }
     .settings-tab { padding: 6px 11px; border-radius: 8px; font-size: 13px; cursor: pointer; background: transparent; border: none; color: var(--text-muted); }
@@ -267,10 +225,7 @@
 
     @media (max-width: 780px) {
       .app { flex-direction: column; padding: calc(8px + var(--safe-top)) 8px 0; gap: 8px; }
-      .sidebar {
-        order: 2; width: 100%; flex-direction: row; align-items: center; justify-content: space-around;
-        padding: 6px 8px calc(6px + var(--safe-bottom)); border-radius: 18px 18px 0 0; gap: 4px;
-      }
+      .sidebar { order: 2; width: 100%; flex-direction: row; align-items: center; justify-content: space-around; padding: 6px 8px calc(6px + var(--safe-bottom)); border-radius: 18px 18px 0 0; gap: 4px; }
       .brand, .sidebar-footer .sync-badge { display: none; }
       .sidebar-footer { margin-top: 0; padding-top: 0; border-top: none; flex-direction: row; }
       .nav-btn { flex-direction: column; gap: 3px; padding: 7px 6px; font-size: 11px; text-align: center; justify-content: center; }
@@ -306,7 +261,7 @@
         <svg class="sona-logo" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13.5" fill="url(#sonaGrad)" mask="url(#sonaDiagCut)"/></svg>
         Sona
       </div>
-      <div class="muted">Войдите для синхронизации или продолжите локально без VPN.</div>
+      <div class="muted">Синхронизация через Yandex Cloud без VPN.</div>
       <input type="email" id="authEmail" placeholder="Email" autocomplete="email" />
       <input type="password" id="authPassword" placeholder="Пароль (минимум 6 символов)" autocomplete="current-password" />
       <div class="form-row">
@@ -314,7 +269,7 @@
         <button class="btn" id="signUpBtn" style="flex:1;">Регистрация</button>
       </div>
       <div class="auth-msg" id="authMsg"></div>
-      <button class="btn btn-ghost" id="skipAuthBtn" style="font-size:12px;">Продолжить локально без облака</button>
+      <button class="btn btn-ghost" id="skipAuthBtn" style="font-size:12px;">Продолжить локально</button>
     </div>
   </div>
 
@@ -354,10 +309,7 @@
         <div class="grid-3">
           <div class="card"><span class="muted">Пришло</span><div class="stat-value" id="statIncome" style="color:var(--income)">0 ₽</div><div class="delta-pill" id="incomeDiff">—</div></div>
           <div class="card"><span class="muted">Ушло</span><div class="stat-value" id="statExpense" style="color:var(--expense)">0 ₽</div><div class="delta-pill" id="expenseDiff">—</div></div>
-          <div class="card">
-            <div class="header-row" style="gap:6px;"><span class="muted">Средний расход в день</span><span class="muted" id="excludedCountLabel" style="font-size:11px;"></span></div>
-            <div class="stat-value" id="statAvgDay">0 ₽</div><div class="excl-chips" id="excludedChips"></div>
-          </div>
+          <div class="card"><div class="header-row" style="gap:6px;"><span class="muted">Средний расход в день</span><span class="muted" id="excludedCountLabel" style="font-size:11px;"></span></div><div class="stat-value" id="statAvgDay">0 ₽</div><div class="excl-chips" id="excludedChips"></div></div>
         </div>
         <div class="fin-bottom">
           <div class="card">
@@ -403,10 +355,7 @@
           <div class="node-drawer hidden" id="nodeDrawer">
             <div style="display:flex;justify-content:space-between;align-items:center;"><h2>Узел</h2><button class="btn btn-ghost" id="closeDrawerBtn" style="padding:4px 8px;">✕</button></div>
             <input type="text" id="nodeTitle" placeholder="Название" />
-            <div class="form-row">
-              <select id="nodeType" style="flex:1;"><option value="root">Корень</option><option value="sphere">Сфера</option><option value="goal">Цель</option></select>
-              <select id="nodePalette" style="flex:1;"><option value="cobalt">Кобальт</option><option value="emerald">Изумруд</option><option value="bronze">Бронза</option><option value="copper">Медь</option><option value="iris">Ирис</option><option value="graphite">Графит</option></select>
-            </div>
+            <div class="form-row"><select id="nodeType" style="flex:1;"><option value="root">Корень</option><option value="sphere">Сфера</option><option value="goal">Цель</option></select><select id="nodePalette" style="flex:1;"><option value="cobalt">Кобальт</option><option value="emerald">Изумруд</option><option value="bronze">Бронза</option><option value="copper">Медь</option><option value="iris">Ирис</option><option value="graphite">Графит</option></select></div>
             <div class="muted" id="nodeSphereHint" style="font-size:12px;"></div>
             <textarea id="nodeNotes" rows="3" placeholder="Заметки..."></textarea>
             <label style="display:flex;align-items:center;gap:8px;font-size:13px;"><input type="checkbox" id="nodeShowProgress" /> Прогресс по подзадачам</label>
@@ -459,7 +408,7 @@
         <div class="form-row" style="justify-content:space-between;"><span>Тема оформления</span><button class="btn" id="themeToggleBtn">Переключить тему</button></div>
         <div class="form-row"><button class="btn" id="exportBtn" style="flex:1;">Экспорт JSON</button><label class="btn" style="flex:1;">Импорт JSON<input type="file" id="importInput" accept=".json" hidden /></label></div>
         <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:8px;">
-          <div class="header-row"><span style="font-size:13px;font-weight:600;">Облачная синхронизация</span><span class="muted" id="cloudUserEmail">—</span></div>
+          <div class="header-row"><span style="font-size:13px;font-weight:600;">Yandex Cloud</span><span class="muted" id="cloudUserEmail">—</span></div>
           <div class="form-row"><button class="btn" id="syncPullBtn" style="flex:1;">Обновить из облака</button><button class="btn btn-ghost" id="signOutBtn" style="color:var(--expense);">Выйти</button></div>
           <button class="btn btn-primary" id="openAuthBtn" style="display:none;">Войти в аккаунт</button>
         </div>
@@ -470,23 +419,25 @@
   </div>
 
   <script>
-    const SUPABASE_URL = "https://wlimjgavmozeasyqnrhl.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_-dub05Vo_i0pDR2gXi24yg_IbRyrqzk";
-    const isSupabaseConfigured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("ВАШ-ПРОЕКТ") && !SUPABASE_ANON_KEY.includes("ВАШ_ANON");
-    const sb = (window.supabase && isSupabaseConfigured) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    const CLOUD_API_URL = "https://functions.yandexcloud.net/d4eg0u04denl2tjdjj0u";
+    const TOKEN_KEY = "sona_yc_token_v1";
+    const USER_KEY = "sona_yc_user_v1";
+    const STORAGE_KEY = "sona_app_state_v8";
 
-    let currentUser = null, syncTimer = null;
+    let authToken = localStorage.getItem(TOKEN_KEY) || "";
+    let currentUser = (() => { try { return JSON.parse(localStorage.getItem(USER_KEY) || "null"); } catch { return null; } })();
+    let syncTimer = null;
+
     const MONTHS = ["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"];
     const MONTHS_GEN = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
     const WEEKDAYS_FULL = ["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"];
-    const STORAGE_KEY = "sona_app_state_v8";
     const PALETTES = {
-      graphite: { top: "rgba(62, 72, 96, 0.72)", bot: "rgba(28, 34, 48, 0.84)", wave: "#94a3bd", glow: "rgba(148, 163, 189, 0.25)" },
-      cobalt:   { top: "rgba(76, 102, 158, 0.72)", bot: "rgba(35, 48, 78, 0.84)", wave: "#8fa7d9", glow: "rgba(143, 167, 217, 0.26)" },
-      emerald:  { top: "rgba(60, 118, 104, 0.72)", bot: "rgba(26, 56, 49, 0.84)", wave: "#84c2b1", glow: "rgba(132, 194, 177, 0.24)" },
-      bronze:   { top: "rgba(138, 112, 74, 0.72)", bot: "rgba(64, 51, 33, 0.84)", wave: "#d1b88a", glow: "rgba(209, 184, 138, 0.24)" },
-      copper:   { top: "rgba(138, 86, 82, 0.72)",  bot: "rgba(64, 40, 38, 0.84)", wave: "#cf9994", glow: "rgba(207, 153, 148, 0.24)" },
-      iris:     { top: "rgba(98, 89, 138, 0.72)",  bot: "rgba(45, 40, 64, 0.84)", wave: "#aca3d4", glow: "rgba(172, 163, 212, 0.24)" }
+      graphite: { top: "rgba(62, 72, 96, 0.72)", bot: "rgba(28, 34, 48, 0.84)", wave: "#94a3bd" },
+      cobalt:   { top: "rgba(76, 102, 158, 0.72)", bot: "rgba(35, 48, 78, 0.84)", wave: "#8fa7d9" },
+      emerald:  { top: "rgba(60, 118, 104, 0.72)", bot: "rgba(26, 56, 49, 0.84)", wave: "#84c2b1" },
+      bronze:   { top: "rgba(138, 112, 74, 0.72)", bot: "rgba(64, 51, 33, 0.84)", wave: "#d1b88a" },
+      copper:   { top: "rgba(138, 86, 82, 0.72)",  bot: "rgba(64, 40, 38, 0.84)", wave: "#cf9994" },
+      iris:     { top: "rgba(98, 89, 138, 0.72)",  bot: "rgba(45, 40, 64, 0.84)", wave: "#aca3d4" }
     };
     const defaultState = {
       theme: "dark",
@@ -506,6 +457,18 @@
     };
     let state = loadState(), selectedCategoryForChart = null;
     const escapeHtml = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+    function setBtnLoading(btn, loading, label) {
+      if (!btn) return;
+      if (loading) {
+        btn.dataset.origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = `<span class="btn-spinner"></span><span>${escapeHtml(label)}</span>`;
+      } else {
+        btn.disabled = false;
+        if (btn.dataset.origHtml) btn.innerHTML = btn.dataset.origHtml;
+      }
+    }
 
     const globalMenu = document.getElementById("globalSelectMenu");
     let activeSelectWrapper = null;
@@ -541,41 +504,114 @@
     function normalizeState(raw) { const m = { ...defaultState, ...(raw || {}) }; if (!Array.isArray(m.excludedAvgCategories)) m.excludedAvgCategories = []; return m; }
     function loadState() { try { const r = localStorage.getItem(STORAGE_KEY); return r ? normalizeState(JSON.parse(r)) : structuredClone(defaultState); } catch { return structuredClone(defaultState); } }
     function setSyncStatus(t) { document.getElementById("syncBadge").textContent = t; }
+
+    async function cloudFetch(path, options = {}) {
+      const base = CLOUD_API_URL.replace(/\/+$/, "");
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      try {
+        const res = await fetch(`${base}${path}`, {
+          ...options,
+          signal: controller.signal,
+          headers: {
+            "Content-Type": "application/json",
+            ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
+            ...(options.headers || {})
+          }
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        return data;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     function updateAuthUI() {
       const e = document.getElementById("cloudUserEmail"), o = document.getElementById("signOutBtn"), p = document.getElementById("syncPullBtn"), a = document.getElementById("openAuthBtn");
-      if (currentUser) { e.textContent = currentUser.email; o.style.display = p.style.display = "inline-flex"; a.style.display = "none"; }
-      else { e.textContent = sb ? "Локально (без входа)" : "Локальный режим"; o.style.display = p.style.display = "none"; a.style.display = sb ? "inline-flex" : "none"; }
-    }
-    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); if (!sb || !currentUser) return; setSyncStatus("Сохранение..."); clearTimeout(syncTimer); syncTimer = setTimeout(pushToCloud, 800); }
-    async function pushToCloud() { if (!sb || !currentUser) return; const { error } = await sb.from("sona_state").upsert({ user_id: currentUser.id, payload: state, updated_at: new Date().toISOString() }); setSyncStatus(error ? "Офлайн / ошибка" : "Синхронизировано"); }
-    async function pullFromCloud() {
-      if (!sb || !currentUser) return; setSyncStatus("Загрузка...");
-      const { data, error } = await sb.from("sona_state").select("payload").eq("user_id", currentUser.id).maybeSingle();
-      if (error) return setSyncStatus("Локально (нет сети)");
-      if (data?.payload) { state = normalizeState(data.payload); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); document.documentElement.setAttribute("data-theme", state.theme); syncCalendarColorSelects(); renderFinance(); renderCalendar(); resizeCanvas(); setSyncStatus("Синхронизировано"); }
-      else await pushToCloud();
-    }
-    async function initAuth() {
-      updateAuthUI(); if (!sb) return;
-      try {
-        const sessionPromise = sb.auth.getSession();
-        const timeoutPromise = new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 3500));
-        const { data: { session } } = await Promise.race([sessionPromise, timeoutPromise]);
-        if (session?.user) { currentUser = session.user; updateAuthUI(); await pullFromCloud(); }
-        else setSyncStatus("Локально (без входа)");
-      } catch {
-        setSyncStatus("Локально (облако недоступно)");
+      if (currentUser && authToken) {
+        e.textContent = currentUser.email; o.style.display = p.style.display = "inline-flex"; a.style.display = "none";
+      } else {
+        e.textContent = CLOUD_API_URL ? "Не выполнен вход" : "Не задан CLOUD_API_URL";
+        o.style.display = p.style.display = "none"; a.style.display = "inline-flex";
       }
-      sb.auth.onAuthStateChange(async (_ev, s) => { currentUser = s?.user || null; updateAuthUI(); if (currentUser) { authOverlay.classList.add("hidden"); await pullFromCloud(); } });
     }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (!CLOUD_API_URL || !authToken) return;
+      setSyncStatus("Сохранение...");
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(pushToCloud, 800);
+    }
+
+    async function pushToCloud() {
+      if (!CLOUD_API_URL || !authToken) return;
+      try {
+        await cloudFetch("/state", { method: "PUT", body: JSON.stringify({ payload: state }) });
+        setSyncStatus("Yandex Cloud · OK");
+      } catch {
+        setSyncStatus("Локально (нет связи)");
+      }
+    }
+
+    async function pullFromCloud() {
+      if (!CLOUD_API_URL || !authToken) return;
+      setSyncStatus("Загрузка...");
+      try {
+        const data = await cloudFetch("/state", { method: "GET" });
+        if (data?.payload) {
+          state = normalizeState(data.payload);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          document.documentElement.setAttribute("data-theme", state.theme);
+          syncCalendarColorSelects(); renderFinance(); renderCalendar(); resizeCanvas();
+        } else {
+          await pushToCloud();
+        }
+        setSyncStatus("Yandex Cloud · OK");
+      } catch {
+        setSyncStatus("Локально (нет связи)");
+      }
+    }
+
     const authMsg = document.getElementById("authMsg");
     const showAuthMsg = (t, k) => { authMsg.textContent = t; authMsg.className = "auth-msg " + (k || ""); };
-    document.getElementById("signInBtn").addEventListener("click", async () => { const email = authEmail.value.trim(), pw = authPassword.value; if (!email || !pw) return showAuthMsg("Введите email и пароль.", "err"); const { error } = await sb.auth.signInWithPassword({ email, password: pw }); showAuthMsg(error ? "Не удалось войти (проверьте сеть/VPN или данные)" : "Успешно!", error ? "err" : "ok"); });
-    document.getElementById("signUpBtn").addEventListener("click", async () => { const email = authEmail.value.trim(), pw = authPassword.value; if (!email || pw.length < 6) return showAuthMsg("Пароль от 6 символов.", "err"); const { error } = await sb.auth.signUp({ email, password: pw }); showAuthMsg(error ? error.message : "Проверьте почту или войдите.", error ? "err" : "ok"); });
-    document.getElementById("skipAuthBtn").addEventListener("click", () => { authOverlay.classList.add("hidden"); setSyncStatus("Локальный режим"); });
-    document.getElementById("openAuthBtn").addEventListener("click", () => { settingsModal.classList.remove("open"); authOverlay.classList.remove("hidden"); });
-    document.getElementById("syncPullBtn").addEventListener("click", pullFromCloud);
-    document.getElementById("signOutBtn").addEventListener("click", async () => { if (sb) await sb.auth.signOut(); currentUser = null; updateAuthUI(); settingsModal.classList.remove("open"); authOverlay.classList.remove("hidden"); });
+
+    async function handleAuth(endpoint, btn, loadingLabel) {
+      const email = authEmail.value.trim(), pw = authPassword.value;
+      if (!email || pw.length < 6) return showAuthMsg("Введите email и пароль от 6 символов.", "err");
+      if (!CLOUD_API_URL) return showAuthMsg("Укажите CLOUD_API_URL в коде.", "err");
+      setBtnLoading(btn, true, loadingLabel);
+      showAuthMsg("", "");
+      try {
+        const data = await cloudFetch(endpoint, { method: "POST", body: JSON.stringify({ email, password: pw }) });
+        authToken = data.token;
+        currentUser = data.user || { email };
+        localStorage.setItem(TOKEN_KEY, authToken);
+        localStorage.setItem(USER_KEY, JSON.stringify(currentUser));
+        updateAuthUI();
+        showAuthMsg("Успешно! Загружаем данные...", "ok");
+        await pullFromCloud();
+        authOverlay.classList.add("hidden");
+      } catch (err) {
+        showAuthMsg(err.name === "AbortError" ? "Таймаут ответа Yandex Cloud." : (err.message || "Ошибка входа."), "err");
+      } finally {
+        setBtnLoading(btn, false);
+      }
+    }
+
+    signInBtn.addEventListener("click", () => handleAuth("/login", signInBtn, "Входим..."));
+    signUpBtn.addEventListener("click", () => handleAuth("/register", signUpBtn, "Создаём..."));
+    skipAuthBtn.addEventListener("click", () => { authOverlay.classList.add("hidden"); setSyncStatus("Локальный режим"); });
+    openAuthBtn.addEventListener("click", () => { settingsModal.classList.remove("open"); authOverlay.classList.remove("hidden"); });
+    syncPullBtn.addEventListener("click", async () => { setBtnLoading(syncPullBtn, true, "..."); await pullFromCloud(); setBtnLoading(syncPullBtn, false); });
+    signOutBtn.addEventListener("click", () => { authToken = ""; currentUser = null; localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(USER_KEY); updateAuthUI(); settingsModal.classList.remove("open"); authOverlay.classList.remove("hidden"); });
+
+    async function initAuth() {
+      updateAuthUI();
+      if (CLOUD_API_URL && authToken) await pullFromCloud();
+      else setSyncStatus(CLOUD_API_URL ? "Локальный режим" : "Локально (без облака)");
+    }
 
     document.documentElement.setAttribute("data-theme", state.theme);
     document.querySelectorAll(".nav-btn[data-tab]").forEach(btn => btn.addEventListener("click", () => {
@@ -627,11 +663,7 @@
     syncTxDateToSelectedMonth();
     openTxModalBtn.addEventListener("click", () => { syncTxDateToSelectedMonth(); txModal.classList.add("open"); });
     closeTxModalBtn.addEventListener("click", () => txModal.classList.remove("open"));
-    document.querySelectorAll("[data-txtype]").forEach(btn => btn.addEventListener("click", () => {
-      txType.value = btn.dataset.txtype;
-      document.querySelectorAll("[data-txtype]").forEach(b => b.classList.toggle("active", b === btn));
-      txLabel.placeholder = txType.value === "income" ? "Откуда доход" : "Категория расхода";
-    }));
+    document.querySelectorAll("[data-txtype]").forEach(btn => btn.addEventListener("click", () => { txType.value = btn.dataset.txtype; document.querySelectorAll("[data-txtype]").forEach(b => b.classList.toggle("active", b === btn)); txLabel.placeholder = txType.value === "income" ? "Откуда доход" : "Категория расхода"; }));
 
     const fmt = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
     const tooltip = chartTooltip;
